@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zodiac Astrology</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #1e0034, #3a0066);
+        color: white;
+    }
+
+    h1 {
+        text-align: center;
+        margin-top: 40px;
+        font-size: 3rem;
+        letter-spacing: 2px;
+    }
+
+    .container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 20px;
+        padding: 40px;
+        max-width: 1100px;
+        margin: auto;
+    }
+
+    .card {
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+        padding: 25px;
+        text-align: center;
+        cursor: pointer;
+        transition: 0.4s;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .card:hover {
+        transform: translateY(-10px);
+        background: rgba(255, 255, 255, 0.18);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+
+    .card img {
+        width: 70px;
+        height: 70px;
+        margin-bottom: 10px;
+    }
+
+    /* Modal */
+    #modal {
+        position: fixed;
+        top: 0; left: 0;
+        height: 100vh;
+        width: 100vw;
+        background: rgba(0,0,0,0.8);
+        display: none;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .modal-box {
+        background: #2b0040;
+        padding: 30px;
+        max-width: 500px;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: 0 0 20px rgba(255,255,255,0.3);
+        animation: pop 0.4s ease;
+    }
+
+    @keyframes pop {
+        from { transform: scale(0.5); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+
+    .close-btn {
+        background: #ff0080;
+        padding: 10px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        border: none;
+        margin-top: 20px;
+        font-size: 1rem;
+        color: white;
+    }
+
+    .close-btn:hover {
+        background: #cc0066;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>✨ Zodiac Astrology ✨</h1>
+
+<div class="container" id="zodiacContainer"></div>
+
+<!-- Modal -->
+<div id="modal">
+    <div class="modal-box">
+        <h2 id="mTitle"></h2>
+        <p id="mDesc"></p>
+        <button class="close-btn" onclick="closeModal()">Close</button>
+    </div>
+</div>
+
+<script>
+const zodiacData = [
+    { name: "Aries", img: "https://i.imgur.com/Be2p2QQ.png", desc: "Bold, confident, natural leader." },
+    { name: "Taurus", img: "https://i.imgur.com/UFeo0Wx.png", desc: "Patient, reliable, loves comfort." },
+    { name: "Gemini", img: "https://i.imgur.com/OuYQnPS.png", desc: "Curious, social, quick thinker." },
+    { name: "Cancer", img: "https://i.imgur.com/6o50xMn.png", desc: "Emotional, caring, protective." },
+    { name: "Leo", img: "https://i.imgur.com/TSzi9ie.png", desc: "Confident, dramatic, warm-hearted." },
+    { name: "Virgo", img: "https://i.imgur.com/x9I3UIA.png", desc: "Logical, practical, perfectionist." },
+    { name: "Libra", img: "https://i.imgur.com/cXzB3Ii.png", desc: "Balanced, charming, fair-minded." },
+    { name: "Scorpio", img: "https://i.imgur.com/NaZRMPH.png", desc: "Mysterious, intense, passionate." },
+    { name: "Sagittarius", img: "https://i.imgur.com/vK5uC5o.png", desc: "Adventurous, free-spirited, optimistic." },
+    { name: "Capricorn", img: "https://i.imgur.com/xXhhCFk.png", desc: "Disciplined, ambitious, strong-minded." },
+    { name: "Aquarius", img: "https://i.imgur.com/YcRjKzo.png", desc: "Innovative, independent, unique." },
+    { name: "Pisces", img: "https://i.imgur.com/yxapOR8.png", desc: "Dreamy, kind, artistic." }
+];
+
+const container = document.getElementById("zodiacContainer");
+
+// Create cards dynamically
+zodiacData.forEach(sign => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    card.innerHTML = `
+        <img src="${sign.img}">
+        <h3>${sign.name}</h3>
+    `;
+
+    card.onclick = () => {
+        document.getElementById("mTitle").innerText = sign.name;
+        document.getElementById("mDesc").innerText = sign.desc;
+        document.getElementById("modal").style.display = "flex";
+    };
+
+    container.appendChild(card);
+});
+
+function closeModal() {
+    document.getElementById("modal").style.display = "none";
+}
+</script>
+
+</body>
+</html>
